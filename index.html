@@ -1,0 +1,948 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>THERMŌ — Leave Your Mark</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: #f7f6f2;
+  color: #171717;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+button, select {
+  font: inherit;
+  cursor: pointer;
+}
+
+button {
+  color: inherit;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.top {
+  background: #171717;
+  color: white;
+  text-align: center;
+  padding: 10px;
+  font-size: 10px;
+  letter-spacing: 2px;
+}
+
+header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 22px 5%;
+  border-bottom: 1px solid #ddd;
+}
+
+.logo {
+  font-weight: 900;
+  font-size: 28px;
+  letter-spacing: -2px;
+}
+
+nav {
+  display: flex;
+  gap: 24px;
+  font-size: 12px;
+  font-weight: bold;
+}
+
+header button {
+  background: none;
+  border: 0;
+  font-weight: bold;
+}
+
+.hero {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  min-height: 570px;
+}
+
+.intro {
+  padding: 65px 8% 55px 10%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.eyebrow {
+  font-size: 11px;
+  letter-spacing: 3px;
+  font-weight: bold;
+}
+
+.hero h1 {
+  font-size: clamp(65px, 9vw, 150px);
+  line-height: .79;
+  letter-spacing: -.085em;
+  margin: 35px 0;
+}
+
+.hero p {
+  max-width: 350px;
+  line-height: 1.6;
+  color: #555;
+}
+
+.cta {
+  display: inline-flex;
+  justify-content: space-between;
+  align-items: center;
+  background: #171717;
+  color: white;
+  padding: 19px 23px;
+  border: 0;
+  width: min(100%, 310px);
+  font-weight: bold;
+  margin-top: 20px;
+  transition: background .2s;
+}
+
+.cta:hover {
+  background: #ff4b25;
+}
+
+.heroimage {
+  background: white;
+  display: flex;
+  align-items: center;
+  position: relative;
+}
+
+.hero-cases {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  width: 100%;
+  padding: 12% 3%;
+  gap: 0;
+}
+
+.hero-cases img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: .52;
+  object-fit: contain;
+  mix-blend-mode: multiply;
+  transition: transform .3s ease;
+}
+
+.hero-cases img:hover {
+  transform: translateY(-12px);
+}
+
+.tag {
+  position: absolute;
+  top: 25px;
+  right: 25px;
+  border: 1px solid #222;
+  border-radius: 100%;
+  width: 86px;
+  height: 86px;
+  display: grid;
+  place-content: center;
+  text-align: center;
+  font-size: 10px;
+  font-weight: bold;
+  transform: rotate(12deg);
+  z-index: 1;
+}
+
+.strip {
+  background: #ff4b25;
+  color: #151515;
+  padding: 16px;
+  text-align: center;
+  font-size: 12px;
+  font-weight: 900;
+  letter-spacing: 3px;
+}
+
+.section {
+  padding: 65px 5%;
+}
+
+.section h2 {
+  font-size: clamp(38px, 6vw, 80px);
+  letter-spacing: -.065em;
+  margin: 10px 0 30px;
+}
+
+.shop {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: 5%;
+}
+
+.photo {
+  background: white;
+  position: relative;
+}
+
+.photo img {
+  width: 100%;
+  height: 100%;
+  max-height: 670px;
+  object-fit: contain;
+  display: block;
+}
+
+.detail {
+  padding: 20px 0;
+}
+
+.detail h3 {
+  font-size: 42px;
+  letter-spacing: -2px;
+  margin: 12px 0;
+}
+
+.price {
+  font-size: 22px;
+}
+
+.description {
+  line-height: 1.65;
+  color: #555;
+}
+
+.swatches {
+  display: flex;
+  gap: 12px;
+  margin: 16px 0 28px;
+}
+
+.swatch {
+  width: 43px;
+  height: 43px;
+  border-radius: 50%;
+  border: 4px solid #f7f6f2;
+  outline: 1px solid #ccc;
+  transition: transform .2s;
+}
+
+.swatch:hover {
+  transform: scale(1.1);
+}
+
+.swatch.active {
+  outline: 2px solid #111;
+}
+
+select {
+  width: 100%;
+  padding: 16px;
+  background: transparent;
+  border: 1px solid #aaa;
+  margin: 12px 0;
+  border-radius: 0;
+}
+
+.buy {
+  width: 100%;
+  max-width: none;
+}
+
+.fine {
+  font-size: 12px;
+  color: #666;
+}
+
+.collection {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+}
+
+.tile {
+  border: 0;
+  background: none;
+  text-align: left;
+  padding: 0;
+}
+
+.tile img {
+  width: 100%;
+  display: block;
+  background: white;
+  aspect-ratio: 1;
+  object-fit: contain;
+  transition: transform .25s;
+}
+
+.tile:hover img {
+  transform: scale(.97);
+}
+
+.tile b {
+  display: block;
+  margin-top: 12px;
+}
+
+.tile span {
+  font-size: 12px;
+  color: #666;
+}
+
+.story {
+  background: #191919;
+  color: white;
+  padding: 70px 5%;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 40px;
+}
+
+.story h2 {
+  font-size: clamp(44px, 7vw, 95px);
+  letter-spacing: -.07em;
+  line-height: .9;
+  margin: 0;
+}
+
+.story p {
+  line-height: 1.7;
+  color: #ccc;
+  max-width: 440px;
+}
+
+footer {
+  padding: 35px 5%;
+  display: flex;
+  justify-content: space-between;
+  font-size: 12px;
+}
+
+dialog {
+  border: 0;
+  margin: 0 0 0 auto;
+  height: 100%;
+  max-height: 100%;
+  width: min(440px, 100%);
+  padding: 25px;
+  background: #f7f6f2;
+}
+
+dialog::backdrop {
+  background: #0008;
+  backdrop-filter: blur(4px);
+}
+
+.cartline {
+  display: flex;
+  gap: 12px;
+  border-bottom: 1px solid #ddd;
+  padding: 15px 0;
+  align-items: center;
+}
+
+.cartline img {
+  width: 70px;
+}
+
+.cartline button {
+  background: none;
+  border: 1px solid #aaa;
+  padding: 5px 10px;
+}
+
+.close {
+  float: right;
+  border: 0;
+  background: none;
+  font-size: 24px;
+}
+
+@media (max-width: 700px) {
+  nav {
+    display: none;
+  }
+
+  .hero, .shop, .story {
+    grid-template-columns: 1fr;
+  }
+
+  .hero {
+    min-height: 0;
+  }
+
+  .intro {
+    padding: 45px 6%;
+  }
+
+  .hero h1 {
+    font-size: 23vw;
+  }
+
+  .heroimage {
+    min-height: 280px;
+  }
+
+  .section {
+    padding: 40px 5%;
+  }
+
+  .collection {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .detail h3 {
+    font-size: 34px;
+  }
+
+  .tag {
+    width: 65px;
+    height: 65px;
+    font-size: 8px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="top">
+  HEAT REACTIVE / MADE TO BE HELD
+</div>
+
+<header>
+  <a class="logo" href="#">THERMŌ.</a>
+
+  <nav>
+    <a href="#shop">SHOP</a>
+    <a href="#collection">COLORS</a>
+    <a href="#about">HOW IT WORKS</a>
+  </nav>
+
+  <button onclick="openCart()">
+    BAG (<span id="count">0</span>)
+  </button>
+</header>
+
+<main>
+
+<section class="hero">
+
+  <div class="intro">
+
+    <span class="eyebrow">
+      001 / THE THERMAL COLLECTION
+    </span>
+
+    <h1>
+      LEAVE<br>
+      YOUR<br>
+      MARK<span style="color:#ff4b25">.</span>
+    </h1>
+
+    <p>
+      A case that reacts to your touch.
+      Your body heat reveals colorful finger
+      impressions, making every grip a little
+      different.
+    </p>
+
+    <a class="cta" href="#shop">
+      SHOP THE COLLECTION
+      <span>↗</span>
+    </a>
+
+  </div>
+
+  <div class="heroimage">
+
+    <div class="hero-cases">
+
+      <img src="orange.jpg"
+           alt="Orange heat-reactive case">
+
+      <img src="yellow.jpg"
+           alt="Yellow heat-reactive case">
+
+      <img src="blue.jpg"
+           alt="Blue heat-reactive case">
+
+      <img src="red.jpg"
+           alt="Red heat-reactive case">
+
+    </div>
+
+    <div class="tag">
+      HEAT<br>
+      REACTIVE<br>
+      ✳
+    </div>
+
+  </div>
+
+</section>
+
+<div class="strip">
+  HOLD IT. &nbsp; / &nbsp;
+  REVEAL IT. &nbsp; / &nbsp;
+  REPEAT.
+</div>
+
+<section class="section" id="shop">
+
+  <div class="eyebrow">
+    THE ORIGINAL / 01
+  </div>
+
+  <h2>Not just a case.</h2>
+
+  <div class="shop">
+
+    <div class="photo">
+      <img id="product"
+           src="orange.jpg"
+           alt="Inferno thermal case">
+    </div>
+
+    <div class="detail">
+
+      <div class="eyebrow">
+        THERMŌ / HEAT REACTIVE
+      </div>
+
+      <h3>The Thermal Case</h3>
+
+      <div class="price">$24.99</div>
+
+      <p class="description">
+        Hold your phone and watch the warmth
+        of your fingers reveal a contrasting
+        color. As the case cools, the marks fade.
+        Every touch creates a temporary impression.
+      </p>
+
+      <b>
+        Color —
+        <span id="color">Inferno Orange</span>
+      </b>
+
+      <div class="swatches" id="swatches"></div>
+
+      <label for="model">
+        <b>Device</b>
+      </label>
+
+      <select id="model">
+
+        <option value="">Select your iPhone</option>
+
+        <optgroup label="iPhone 17 Series">
+          <option>iPhone 17</option>
+          <option>iPhone 17 Pro</option>
+          <option>iPhone 17 Pro Max</option>
+          <option>iPhone Air</option>
+        </optgroup>
+
+        <optgroup label="iPhone 16 Series">
+          <option>iPhone 16</option>
+          <option>iPhone 16 Pro</option>
+          <option>iPhone 16 Pro Max</option>
+          <option>iPhone 16 Plus</option>
+        </optgroup>
+
+        <optgroup label="iPhone 15 Series">
+          <option>iPhone 15</option>
+          <option>iPhone 15 Pro</option>
+          <option>iPhone 15 Pro Max</option>
+          <option>iPhone 15 Plus</option>
+        </optgroup>
+
+        <optgroup label="iPhone 14 Series">
+          <option>iPhone 14</option>
+          <option>iPhone 14 Pro</option>
+          <option>iPhone 14 Pro Max</option>
+          <option>iPhone 14 Plus</option>
+        </optgroup>
+
+        <optgroup label="iPhone 13 Series">
+          <option>iPhone 13</option>
+          <option>iPhone 13 Pro</option>
+          <option>iPhone 13 Pro Max</option>
+        </optgroup>
+
+        <optgroup label="iPhone 12 Series">
+          <option>iPhone 12</option>
+          <option>iPhone 12 Pro</option>
+          <option>iPhone 12 Pro Max</option>
+        </optgroup>
+
+        <optgroup label="iPhone 11 Series">
+          <option>iPhone 11</option>
+          <option>iPhone 11 Pro</option>
+          <option>iPhone 11 Pro Max</option>
+        </optgroup>
+
+      </select>
+
+      <button class="cta buy" onclick="add()">
+        ADD TO BAG — $24.99
+        <span>+</span>
+      </button>
+
+      <p class="fine" id="message" aria-live="polite">
+        Choose your device before adding to bag.
+      </p>
+
+      <hr style="border:0;border-top:1px solid #ccc;margin:25px 0">
+
+      <p class="fine">
+        Heat-reactive color • Temporary finger
+        impressions • Four colorways
+      </p>
+
+    </div>
+
+  </div>
+
+</section>
+
+<section class="section" id="collection">
+
+  <div class="eyebrow">FIND YOUR COLOR</div>
+
+  <h2>Four moods.</h2>
+
+  <div class="collection" id="tiles"></div>
+
+</section>
+
+<section class="story" id="about">
+
+  <h2>
+    YOUR HEAT.<br>
+    YOUR PRINT.
+  </h2>
+
+  <div>
+
+    <p>
+      01 — Hold your phone naturally.
+    </p>
+
+    <p>
+      02 — Warmth from your fingers changes
+      the color where you touch the case.
+    </p>
+
+    <p>
+      03 — As it cools, the finger impressions
+      gradually disappear.
+    </p>
+
+    <p class="fine">
+      The appearance of the thermal effect
+      varies with temperature and contact.
+    </p>
+
+  </div>
+
+</section>
+
+</main>
+
+<footer>
+  <b>THERMŌ.</b>
+  <span>THE THERMAL COLLECTION © 2026</span>
+</footer>
+
+<dialog id="bag">
+
+  <button class="close"
+          onclick="document.getElementById('bag').close()"
+          aria-label="Close bag">
+    ×
+  </button>
+
+  <h2>Your bag</h2>
+
+  <div id="items"></div>
+
+  <h3 id="total"></h3>
+
+  <button class="cta buy" onclick="checkout()">
+    CHECKOUT ↗
+  </button>
+
+  <p id="checkoutNote"
+     class="fine"
+     aria-live="polite">
+  </p>
+
+</dialog>
+
+<script>
+
+const PRICE = 24.99;
+
+const colors = [
+  [
+    "Inferno Orange",
+    "orange.jpg",
+    "#ff4b25",
+    "Yellow reveal"
+  ],
+  [
+    "Solar Yellow",
+    "yellow.jpg",
+    "#504035",
+    "Yellow reveal"
+  ],
+  [
+    "Arctic Blue",
+    "blue.jpg",
+    "#202b34",
+    "Blue reveal"
+  ],
+  [
+    "Crimson Red",
+    "red.jpg",
+    "#54272e",
+    "Red reveal"
+  ]
+];
+
+let selected = 0;
+let cart = [];
+
+try {
+  cart = JSON.parse(
+    localStorage.getItem("thermoCart") || "[]"
+  );
+} catch (error) {
+  cart = [];
+}
+
+const $ = id => document.getElementById(id);
+
+function choose(i, scroll = false) {
+
+  selected = i;
+
+  $("product").src = colors[i][1];
+
+  $("product").alt =
+    colors[i][0] + " thermal case";
+
+  $("color").textContent = colors[i][0];
+
+  document.querySelectorAll(".swatch")
+    .forEach((button, j) => {
+
+      button.classList.toggle("active", j === i);
+
+      button.setAttribute(
+        "aria-pressed",
+        j === i
+      );
+
+    });
+
+  if (scroll) {
+    $("shop").scrollIntoView({
+      behavior: "smooth"
+    });
+  }
+
+}
+
+colors.forEach((c, i) => {
+
+  $("swatches").insertAdjacentHTML(
+    "beforeend",
+    `
+    <button
+      class="swatch"
+      style="background:${c[2]}"
+      aria-label="${c[0]}"
+      onclick="choose(${i})">
+    </button>
+    `
+  );
+
+  $("tiles").insertAdjacentHTML(
+    "beforeend",
+    `
+    <button class="tile"
+            onclick="choose(${i},true)">
+
+      <img src="${c[1]}" alt="${c[0]}">
+
+      <b>${c[0]} ↗</b>
+
+      <span>
+        ${c[3]} / $${PRICE.toFixed(2)}
+      </span>
+
+    </button>
+    `
+  );
+
+});
+
+function add() {
+
+  let model = $("model").value;
+
+  if (!model) {
+
+    $("message").textContent =
+      "Please select your iPhone model.";
+
+    $("model").focus();
+
+    return;
+
+  }
+
+  let item = cart.find(
+    x => x.i === selected && x.model === model
+  );
+
+  if (item) {
+
+    item.qty++;
+
+  } else {
+
+    cart.push({
+      i: selected,
+      model: model,
+      qty: 1
+    });
+
+  }
+
+  $("message").textContent = "Added to your bag.";
+
+  render();
+  openCart();
+
+}
+
+function change(i, n) {
+
+  cart[i].qty += n;
+
+  if (cart[i].qty <= 0) {
+    cart.splice(i, 1);
+  }
+
+  render();
+
+}
+
+function render() {
+
+  try {
+
+    localStorage.setItem(
+      "thermoCart",
+      JSON.stringify(cart)
+    );
+
+  } catch (error) {}
+
+  let quantity = cart.reduce(
+    (a, b) => a + b.qty,
+    0
+  );
+
+  $("count").textContent = quantity;
+
+  $("items").innerHTML = cart.length
+
+    ? cart.map((x, i) => `
+
+      <div class="cartline">
+
+        <img src="${colors[x.i][1]}"
+             alt="${colors[x.i][0]}">
+
+        <div>
+
+          <b>${colors[x.i][0]}</b>
+
+          <p class="fine">${x.model}</p>
+
+          <p>
+            $${(PRICE * x.qty).toFixed(2)}
+          </p>
+
+          <button onclick="change(${i},-1)">
+            −
+          </button>
+
+          ${x.qty}
+
+          <button onclick="change(${i},1)">
+            +
+          </button>
+
+        </div>
+
+      </div>
+
+    `).join("")
+
+    : "Your bag is empty.";
+
+  $("total").textContent =
+    "Subtotal: $" + (quantity * PRICE).toFixed(2);
+
+}
+
+function openCart() {
+
+  if (!$("bag").open) {
+    $("bag").showModal();
+  }
+
+}
+
+function checkout() {
+
+  if (!cart.length) {
+
+    $("checkoutNote").textContent =
+      "Your bag is empty.";
+
+    return;
+
+  }
+
+  $("checkoutNote").textContent =
+    "Online checkout is not connected yet.";
+
+}
+
+choose(0);
+render();
+
+</script>
+
+</body>
+</html>
