@@ -1,10 +1,10 @@
 
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>THERMŌ — Leave Your Mark</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>THERMŌ — Leave your mark</title>
 
 <style>
 * {
@@ -115,7 +115,7 @@ header button {
   width: min(100%, 310px);
   font-weight: bold;
   margin-top: 20px;
-  transition: background .2s;
+  transition: background .25s;
 }
 
 .cta:hover {
@@ -123,10 +123,11 @@ header button {
 }
 
 .heroimage {
-  background: white;
+  background: #fff;
   display: flex;
   align-items: center;
   position: relative;
+  overflow: hidden;
 }
 
 .hero-cases {
@@ -134,20 +135,20 @@ header button {
   grid-template-columns: repeat(4, 1fr);
   width: 100%;
   padding: 12% 3%;
-  gap: 0;
+  gap: 4px;
 }
 
 .hero-cases img {
   width: 100%;
   height: auto;
-  aspect-ratio: .52;
   object-fit: contain;
   mix-blend-mode: multiply;
+  align-self: center;
   transition: transform .3s ease;
 }
 
 .hero-cases img:hover {
-  transform: translateY(-12px);
+  transform: translateY(-10px);
 }
 
 .tag {
@@ -303,9 +304,18 @@ select {
   color: #666;
 }
 
+.group-photo {
+  display: block;
+  width: 100%;
+  max-height: 560px;
+  object-fit: contain;
+  background: white;
+  margin-top: 28px;
+}
+
 .story {
   background: #191919;
-  color: white;
+  color: #fff;
   padding: 70px 5%;
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -372,7 +382,8 @@ dialog::backdrop {
   font-size: 24px;
 }
 
-@media (max-width: 700px) {
+@media(max-width: 700px) {
+
   nav {
     display: none;
   }
@@ -414,6 +425,7 @@ dialog::backdrop {
     height: 65px;
     font-size: 8px;
   }
+
 }
 </style>
 </head>
@@ -425,6 +437,7 @@ dialog::backdrop {
 </div>
 
 <header>
+
   <a class="logo" href="#">THERMŌ.</a>
 
   <nav>
@@ -436,6 +449,7 @@ dialog::backdrop {
   <button onclick="openCart()">
     BAG (<span id="count">0</span>)
   </button>
+
 </header>
 
 <main>
@@ -472,17 +486,21 @@ dialog::backdrop {
 
     <div class="hero-cases">
 
-      <img src="orange.jpg"
-           alt="Orange heat-reactive case">
+      <img
+        src="8FACD709-729E-4D0C-9499-D838DF76D80D.jpeg"
+        alt="Orange heat-reactive case">
 
-      <img src="yellow.jpg"
-           alt="Yellow heat-reactive case">
+      <img
+        src="1A0B0278-1DE5-4BBF-BAD6-D7EA11A5CFB6.jpeg"
+        alt="Yellow heat-reactive case">
 
-      <img src="blue.jpg"
-           alt="Blue heat-reactive case">
+      <img
+        src="A817F9B1-7E50-4D43-9436-21CDA49E5327.jpeg"
+        alt="Blue heat-reactive case">
 
-      <img src="red.jpg"
-           alt="Red heat-reactive case">
+      <img
+        src="0CF31137-C83E-4971-B516-31E70D940A20.jpeg"
+        alt="Red heat-reactive case">
 
     </div>
 
@@ -513,9 +531,12 @@ dialog::backdrop {
   <div class="shop">
 
     <div class="photo">
-      <img id="product"
-           src="orange.jpg"
-           alt="Inferno thermal case">
+
+      <img
+        id="product"
+        src="8FACD709-729E-4D0C-9499-D838DF76D80D.jpeg"
+        alt="Inferno thermal case">
+
     </div>
 
     <div class="detail">
@@ -531,8 +552,7 @@ dialog::backdrop {
       <p class="description">
         Hold your phone and watch the warmth
         of your fingers reveal a contrasting
-        color. As the case cools, the marks fade.
-        Every touch creates a temporary impression.
+        color. As the case cools, the mark fades.
       </p>
 
       <b>
@@ -548,7 +568,9 @@ dialog::backdrop {
 
       <select id="model">
 
-        <option value="">Select your iPhone</option>
+        <option value="">
+          Select your iPhone
+        </option>
 
         <optgroup label="iPhone 17 Series">
           <option>iPhone 17</option>
@@ -622,11 +644,19 @@ dialog::backdrop {
 
 <section class="section" id="collection">
 
-  <div class="eyebrow">FIND YOUR COLOR</div>
+  <div class="eyebrow">
+    FIND YOUR COLOR
+  </div>
 
   <h2>Four moods.</h2>
 
   <div class="collection" id="tiles"></div>
+
+  <img
+    class="group-photo"
+    src="806ED73B-11C1-4CC8-8200-266CFA17879D.jpeg"
+    alt="All four thermal case colors together"
+    loading="lazy">
 
 </section>
 
@@ -645,7 +675,7 @@ dialog::backdrop {
 
     <p>
       02 — Warmth from your fingers changes
-      the color where you touch the case.
+      the color where you touch it.
     </p>
 
     <p>
@@ -654,8 +684,8 @@ dialog::backdrop {
     </p>
 
     <p class="fine">
-      The appearance of the thermal effect
-      varies with temperature and contact.
+      The appearance of the effect varies
+      with temperature and contact.
     </p>
 
   </div>
@@ -665,15 +695,21 @@ dialog::backdrop {
 </main>
 
 <footer>
+
   <b>THERMŌ.</b>
-  <span>THE THERMAL COLLECTION © 2026</span>
+
+  <span>
+    THE THERMAL COLLECTION © 2026
+  </span>
+
 </footer>
 
 <dialog id="bag">
 
-  <button class="close"
-          onclick="document.getElementById('bag').close()"
-          aria-label="Close bag">
+  <button
+    class="close"
+    onclick="document.getElementById('bag').close()"
+    aria-label="Close bag">
     ×
   </button>
 
@@ -699,41 +735,50 @@ dialog::backdrop {
 const PRICE = 24.99;
 
 const colors = [
+
   [
     "Inferno Orange",
-    "orange.jpg",
+    "8FACD709-729E-4D0C-9499-D838DF76D80D.jpeg",
     "#ff4b25",
     "Yellow reveal"
   ],
+
   [
     "Solar Yellow",
-    "yellow.jpg",
+    "1A0B0278-1DE5-4BBF-BAD6-D7EA11A5CFB6.jpeg",
     "#504035",
     "Yellow reveal"
   ],
+
   [
     "Arctic Blue",
-    "blue.jpg",
+    "A817F9B1-7E50-4D43-9436-21CDA49E5327.jpeg",
     "#202b34",
     "Blue reveal"
   ],
+
   [
     "Crimson Red",
-    "red.jpg",
+    "0CF31137-C83E-4971-B516-31E70D940A20.jpeg",
     "#54272e",
     "Red reveal"
   ]
+
 ];
 
 let selected = 0;
 let cart = [];
 
 try {
+
   cart = JSON.parse(
     localStorage.getItem("thermoCart") || "[]"
   );
+
 } catch (error) {
+
   cart = [];
+
 }
 
 const $ = id => document.getElementById(id);
@@ -752,7 +797,10 @@ function choose(i, scroll = false) {
   document.querySelectorAll(".swatch")
     .forEach((button, j) => {
 
-      button.classList.toggle("active", j === i);
+      button.classList.toggle(
+        "active",
+        j === i
+      );
 
       button.setAttribute(
         "aria-pressed",
@@ -762,9 +810,11 @@ function choose(i, scroll = false) {
     });
 
   if (scroll) {
+
     $("shop").scrollIntoView({
       behavior: "smooth"
     });
+
   }
 
 }
@@ -786,10 +836,14 @@ colors.forEach((c, i) => {
   $("tiles").insertAdjacentHTML(
     "beforeend",
     `
-    <button class="tile"
-            onclick="choose(${i},true)">
+    <button
+      class="tile"
+      onclick="choose(${i},true)">
 
-      <img src="${c[1]}" alt="${c[0]}">
+      <img
+        src="${c[1]}"
+        alt="${c[0]}"
+        loading="lazy">
 
       <b>${c[0]} ↗</b>
 
@@ -836,7 +890,8 @@ function add() {
 
   }
 
-  $("message").textContent = "Added to your bag.";
+  $("message").textContent =
+    "Added to your bag.";
 
   render();
   openCart();
@@ -848,7 +903,9 @@ function change(i, n) {
   cart[i].qty += n;
 
   if (cart[i].qty <= 0) {
+
     cart.splice(i, 1);
+
   }
 
   render();
@@ -879,8 +936,9 @@ function render() {
 
       <div class="cartline">
 
-        <img src="${colors[x.i][1]}"
-             alt="${colors[x.i][0]}">
+        <img
+          src="${colors[x.i][1]}"
+          alt="${colors[x.i][0]}">
 
         <div>
 
@@ -911,14 +969,17 @@ function render() {
     : "Your bag is empty.";
 
   $("total").textContent =
-    "Subtotal: $" + (quantity * PRICE).toFixed(2);
+    "Subtotal: $" +
+    (quantity * PRICE).toFixed(2);
 
 }
 
 function openCart() {
 
   if (!$("bag").open) {
+
     $("bag").showModal();
+
   }
 
 }
